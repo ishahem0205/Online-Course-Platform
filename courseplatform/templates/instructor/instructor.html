@@ -1,0 +1,251 @@
+{% extends "master/base.html" %}
+{% block body %}
+
+<style>
+    /* ===== MODERN DESIGN SYSTEM ===== */
+    :root {
+        --brand-primary: #6366f1;
+        --brand-secondary: #a855f7;
+        --text-main: #1e293b;
+        --text-muted: #64748b;
+        --bg-glass: rgba(255, 255, 255, 0.95);
+        --shadow-smooth: 0 10px 15px -3px rgba(0, 0, 0, 0.07), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        --radius-standard: 16px;
+    }
+
+    /* ===== CORE LAYOUT ===== */
+    .instructor-page-wrapper {
+        min-height: 100vh;
+        padding: 60px 20px;
+        background-color: #f8fafc;
+        background-image: radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.1) 0, transparent 50%), 
+                          radial-gradient(at 100% 100%, rgba(168, 85, 247, 0.1) 0, transparent 50%);
+        font-family: 'Inter', system-ui, sans-serif;
+    }
+
+    .instructor-content {
+        max-width: 1300px;
+        margin: 0 auto;
+    }
+
+    /* ===== HEADER SECTION ===== */
+    .instructor-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 50px;
+        background: var(--bg-glass);
+        padding: 25px 40px;
+        border-radius: var(--radius-standard);
+        box-shadow: var(--shadow-smooth);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+
+    .instructor-title-area h2 {
+        font-size: 2rem;
+        color: var(--text-main);
+        font-weight: 800;
+        margin: 0;
+        letter-spacing: -0.025em;
+    }
+
+    .instructor-title-area p {
+        color: var(--text-muted);
+        margin: 5px 0 0 0;
+    }
+
+    .add-profile-link {
+        background: linear-gradient(135deg, var(--brand-primary), var(--brand-secondary));
+        color: white;
+        text-decoration: none;
+        padding: 12px 24px;
+        border-radius: 12px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+    }
+
+    .add-profile-link:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 18px rgba(99, 102, 241, 0.4);
+    }
+
+    /* ===== INSTRUCTOR GRID ===== */
+    .instructor-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 30px;
+    }
+
+    .instructor-card {
+        background: white;
+        border-radius: var(--radius-standard);
+        padding: 35px 25px;
+        text-align: center;
+        position: relative;
+        border: 1px solid #f1f5f9;
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        box-shadow: var(--shadow-smooth);
+    }
+
+    .instructor-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.1);
+        border-color: var(--brand-primary);
+    }
+
+    /* ===== AVATAR STYLES ===== */
+    .avatar-wrapper {
+        position: relative;
+        width: 120px;
+        height: 120px;
+        margin: 0 auto 20px;
+    }
+
+    .instructor-image {
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 4px solid white;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    .experience-badge {
+        position: absolute;
+        bottom: 0;
+        right: 0;
+        background: var(--brand-primary);
+        color: white;
+        font-size: 0.7rem;
+        font-weight: 700;
+        padding: 4px 10px;
+        border-radius: 20px;
+        border: 2px solid white;
+    }
+
+    /* ===== TEXT STYLES ===== */
+    .instructor-name {
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: var(--text-main);
+        margin-bottom: 8px;
+    }
+
+    .instructor-meta {
+        font-size: 0.9rem;
+        color: var(--text-muted);
+        margin-bottom: 20px;
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    /* ===== ACTION BUTTONS ===== */
+    .card-actions {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        margin-top: 20px;
+    }
+
+    .btn-main {
+        width: 100%;
+        padding: 10px;
+        border-radius: 10px;
+        font-weight: 600;
+        font-size: 0.9rem;
+        text-decoration: none;
+        transition: all 0.2s;
+        border: none;
+        cursor: pointer;
+    }
+
+    .btn-view {
+        background: #f1f5f9;
+        color: var(--text-main);
+    }
+
+    .btn-view:hover {
+        background: #e2e8f0;
+    }
+
+    .admin-controls {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        margin-top: 5px;
+    }
+
+    .btn-edit { background: #e0e7ff; color: #4338ca; }
+    .btn-delete { background: #fee2e2; color: #b91c1c; }
+
+    .admin-controls a {
+        text-decoration: none;
+        padding: 8px;
+        border-radius: 8px;
+        font-size: 0.8rem;
+        font-weight: 700;
+        text-align: center;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 768px) {
+        .instructor-header { flex-direction: column; text-align: center; gap: 20px; }
+        .instructor-page-wrapper { padding: 30px 15px; }
+    }
+</style>
+
+<div class="instructor-page-wrapper">
+    <div class="instructor-content">
+        
+        <header class="instructor-header">
+            <div class="instructor-title-area">
+                <h2>Our Instructors</h2>
+                <p>Expert mentors guiding your learning journey</p>
+            </div>
+            {% if user.user_types == "Admin" %}
+            <a href="{% url 'add_instructor' %}" class="add-profile-link">+ Add New Profile</a>
+            {% endif %}
+        </header>
+
+        <div class="instructor-grid">
+            {% for i in data %}
+            <div class="instructor-card">
+                
+                <div class="avatar-wrapper">
+                    {% if i.image %}
+                        <img src="{{ i.image.url }}" class="instructor-image" alt="{{ i.name }}">
+                    {% else %}
+                        <div class="instructor-image" style="background: #e2e8f0; display: flex; align-items: center; justify-content: center; font-size: 2rem;">👤</div>
+                    {% endif %}
+                    <span class="experience-badge">{{ i.experiance }} Exp</span>
+                </div>
+
+                <div class="instructor-name">{{ i.name }}</div>
+
+                <div class="instructor-meta">
+                    <span><strong>Age:</strong> {{ i.age }}</span>
+                </div>
+
+                <div class="card-actions">
+                    <a href="#" class="btn-main btn-view">View Full Profile</a>
+                    
+                    {% if user.user_types == "Admin" or i.username == request.user %} 
+                    <div class="admin-controls">
+                        <a href="{% url 'edit_instructor' i.id %}" class="btn-edit">Edit</a>
+                        <a href="{% url 'delete_instructor' i.id %}" class="btn-delete">Delete</a>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+            {% empty %}
+            <div style="grid-column: 1 / -1; text-align: center; padding: 100px; color: var(--text-muted);">
+                <h3>No instructors found.</h3>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+
+{% endblock body %}

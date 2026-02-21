@@ -1,0 +1,316 @@
+{% extends 'master/base.html' %}
+
+{% block body %}
+
+<style>
+    /* ===== MODERN DESIGN SYSTEM ===== */
+    :root {
+        --brand-primary: #6366f1; /* Modern Indigo */
+        --brand-secondary: #a855f7; /* Modern Purple */
+        --accent: #0ea5e9;
+        --success: #10b981;
+        --danger: #ef4444;
+        --warning: #f59e0b;
+        --bg-glass: rgba(255, 255, 255, 0.95);
+        --text-main: #1e293b;
+        --text-muted: #64748b;
+        --surface: #ffffff;
+        --border-color: #e2e8f0;
+        
+        /* Shadows & Radius */
+        --shadow-smooth: 0 10px 15px -3px rgba(0, 0, 0, 0.07), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        --radius-pill: 50px;
+        --radius-standard: 12px;
+    }
+
+    /* ===== CORE LAYOUT ===== */
+    body {
+        background-color: #f8fafc;
+        background-image: radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.15) 0, transparent 50%), 
+                          radial-gradient(at 100% 100%, rgba(168, 85, 247, 0.15) 0, transparent 50%);
+        min-height: 100vh;
+        margin: 0;
+        padding: 40px 20px;
+    }
+
+    .main-container {
+        max-width: 1280px;
+        margin: 0 auto;
+        background: var(--bg-glass);
+        backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        border-radius: 20px;
+        padding: 40px;
+        box-shadow: var(--shadow-smooth);
+    }
+
+    /* ===== HEADER & NAVIGATION ===== */
+    .dashboard-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 40px;
+    }
+
+    .title-area h2 {
+        font-size: 1.85rem;
+        color: var(--text-main);
+        font-weight: 800;
+        letter-spacing: -0.025em;
+        margin: 0;
+    }
+
+    .title-area p {
+        color: var(--text-muted);
+        margin-top: 5px;
+    }
+
+    .add-course-btn {
+        background: linear-gradient(135deg, var(--brand-primary), var(--brand-secondary));
+        color: white;
+        padding: 12px 28px;
+        border-radius: var(--radius-standard);
+        text-decoration: none;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        transition: transform 0.2s, box-shadow 0.2s;
+        box-shadow: 0 4px 14px rgba(99, 102, 241, 0.39);
+    }
+
+    .add-course-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(99, 102, 241, 0.45);
+    }
+
+    /* ===== SEARCH COMPONENT ===== */
+    .search-card {
+        background: #f1f5f9;
+        padding: 20px;
+        border-radius: var(--radius-standard);
+        margin-bottom: 30px;
+        display: flex;
+        gap: 15px;
+        align-items: center;
+    }
+
+    .search-input-group {
+        position: relative;
+        flex-grow: 1;
+    }
+
+    .search-input-group input {
+        width: 100%;
+        padding: 12px 20px;
+        border: 1px solid var(--border-color);
+        border-radius: 8px;
+        font-size: 0.95rem;
+        transition: all 0.2s;
+    }
+
+    .search-input-group input:focus {
+        outline: none;
+        border-color: var(--brand-primary);
+        ring: 3px rgba(99, 102, 241, 0.2);
+    }
+
+    .btn-search {
+        background: var(--text-main);
+        color: white;
+        border: none;
+        padding: 12px 25px;
+        border-radius: 8px;
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+    .btn-clear {
+        text-decoration: none;
+        color: var(--text-muted);
+        font-size: 0.9rem;
+        font-weight: 500;
+    }
+
+    /* ===== TABLE ARCHITECTURE ===== */
+    .table-container {
+        overflow-x: auto;
+        border-radius: 12px;
+        border: 1px solid var(--border-color);
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        background: white;
+        text-align: left;
+    }
+
+    th {
+        background: #f8fafc;
+        padding: 16px;
+        color: var(--text-muted);
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        font-weight: 700;
+        letter-spacing: 0.05em;
+        border-bottom: 1px solid var(--border-color);
+    }
+
+    td {
+        padding: 16px;
+        border-bottom: 1px solid var(--border-color);
+        color: var(--text-main);
+        font-size: 0.95rem;
+    }
+
+    tbody tr:hover {
+        background-color: #f1f5f9;
+    }
+
+    /* ===== COMPONENTS ===== */
+    .thumb-box {
+        width: 48px;
+        height: 48px;
+        border-radius: 8px;
+        object-fit: cover;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+
+    .badge {
+        padding: 4px 12px;
+        border-radius: var(--radius-pill);
+        font-size: 0.75rem;
+        font-weight: 700;
+        display: inline-block;
+    }
+
+    .badge-published { background: #dcfce7; color: #166534; }
+    .badge-draft { background: #fee2e2; color: #991b1b; }
+
+    .price-text {
+        font-family: 'Courier New', monospace;
+        font-weight: 700;
+        color: var(--brand-primary);
+    }
+
+    /* ===== ACTIONS ===== */
+    .action-flex {
+        display: flex;
+        gap: 8px;
+    }
+
+    .btn-icon {
+        width: 35px;
+        height: 35px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 8px;
+        text-decoration: none;
+        transition: all 0.2s;
+        font-size: 1.1rem;
+    }
+
+    .btn-edit { background: #e0e7ff; color: #4338ca; }
+    .btn-delete { background: #fee2e2; color: #b91c1c; }
+    .btn-review { background: #fef3c7; color: #92400e; }
+
+    .btn-icon:hover {
+        filter: brightness(0.9);
+        transform: scale(1.05);
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 992px) {
+        .dashboard-header { flex-direction: column; gap: 20px; align-items: flex-start; }
+        .search-card { flex-direction: column; align-items: stretch; }
+        
+        thead { display: none; }
+        tr { display: block; margin-bottom: 20px; border: 1px solid var(--border-color); border-radius: 12px; padding: 10px; }
+        td { display: flex; justify-content: space-between; align-items: center; border: none; padding: 8px 12px; }
+        td::before { content: attr(data-label); font-weight: 700; color: var(--text-muted); font-size: 0.8rem; }
+    }
+</style>
+
+<div class="main-container">
+    <header class="dashboard-header">
+        <div class="title-area">
+            <h2>Course Management</h2>
+            <p>Overview of your educational catalog</p>
+        </div>
+        {% if user.user_types == "Admin" or user.user_types == "Instructor" %}
+        <a href="{% url 'addcourse' %}" class="add-course-btn">
+            <span>+</span> Add New Course
+        </a>
+        {% endif %}
+    </header>
+
+    <section class="search-card">
+        <form action="" method="GET" style="display: contents;">
+            <div class="search-input-group">
+                <input type="search" name="title" value="{{ request.GET.title }}" placeholder="Search by course title...">
+            </div>
+            <button type="submit" class="btn-search">Filter</button>
+            <a href="{% url 'course' %}" class="btn-clear">Reset</a>
+        </form>
+    </section>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Course</th>
+                    <th>Instructor</th>
+                    <th>Category</th>
+                    <th>Price</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for i in data %}
+                <tr>
+                    <td data-label="ID">{{ forloop.counter }}</td>
+                    <td data-label="Course">
+                        <div style="display: flex; align-items: center; gap: 15px;">
+                            {% if i.course_thumbnail %}
+                                <img src="{{ i.course_thumbnail.url }}" class="thumb-box" alt="Thumb">
+                            {% else %}
+                                <div class="thumb-box" style="background: #e2e8f0; display:flex; align-items:center; justify-content:center;">📚</div>
+                            {% endif %}
+                            <span style="font-weight: 600;">{{ i.course_title }}</span>
+                        </div>
+                    </td>
+                    <td data-label="Instructor">{{ i.instructor.full_name }}</td>
+                    <td data-label="Category">
+                        <span style="color: var(--text-muted); font-size: 0.85rem;">{{ i.category }}</span>
+                    </td>
+                    <td data-label="Price" class="price-text">${{ i.price }}</td>
+                    <td data-label="Status">
+                        <span class="badge {% if i.is_published == 'Yes' %}badge-published{% else %}badge-draft{% endif %}">
+                            {{ i.is_published|upper }}
+                        </span>
+                    </td>
+                    <td data-label="Actions">
+                        <div class="action-flex">
+                            <a href="{% url 'addreview' i.id %}" class="btn-icon btn-review" title="Review">★</a>
+                            <a href="{% url 'editcourse' i.id %}" class="btn-icon btn-edit" title="Edit">✎</a>
+                            <a href="{% url 'deletecourse' i.id %}" class="btn-icon btn-delete" title="Delete">🗑</a>
+                        </div>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="7" style="text-align: center; padding: 80px 0;">
+                        <p style="color: var(--text-muted); font-size: 1.1rem;">No courses available at the moment.</p>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endblock body %}
